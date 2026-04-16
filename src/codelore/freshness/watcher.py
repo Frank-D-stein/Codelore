@@ -81,7 +81,7 @@ class SourceWatcher:
         handler = _ChangeHandler(self._callback, self._extensions)
 
         class _WatchdogBridge(FileSystemEventHandler):  # type: ignore[misc]
-            def dispatch(self_inner, event: object) -> None:  # noqa: N805
+            def dispatch(bridge_self, event: object) -> None:  # noqa: N805
                 handler.dispatch(event)
 
         self._observer = Observer()

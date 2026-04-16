@@ -64,7 +64,10 @@ class ModuleInfo:
     name: str = ""
 
     def __post_init__(self) -> None:
-        self.name = self.relative_path.name or self.relative_path.parts[0] if self.relative_path.parts else "root"
+        if not self.relative_path.parts:
+            self.name = "root"
+        else:
+            self.name = self.relative_path.name or self.relative_path.parts[0]
 
     @property
     def primary_language(self) -> str:
